@@ -1,0 +1,81 @@
+optimized_ main.py:
+------------------
+#optimized_main.py
+
+from optimized_weather_module import Weather
+def optimized_main():
+    f_highs = [78, 76, 80, 82, 85, 79, 75]
+    f_lows = [75, 70, 75, 76, 75, 70, 69]
+    wind_speed = 9
+    weather_code = 'P'
+ 
+   # ✔️ Simplified initialization — no need for separate 'new_Weather' function
+    weather = Weather(f_highs, f_lows, wind_speed, weather_code)
+
+    # ✔️ Direct method calls to display results
+    weather.display_today_weather()
+    weather.display_weekly_weather()
+
+if __name__ == "__main__":
+   optimized_main()
+
+optimized_weather_module.py:
+---------------------------
+# optimized_weather_module.py
+
+class Weather:
+    def __init__(self, f_highs, f_lows, wind_speed, weather_code):
+        # ✔️ Combined init + load_weekly_weather for simplicity
+        if len(f_highs) != 7 or len(f_lows) != 7:
+            raise ValueError("Temperature arrays must each contain 7 elements.")  # ✔️ Added input validation
+        
+        self.f_highs = f_highs              # ✔️ Simplified variable names (was f_HighArray)
+        self.f_lows = f_lows                # ✔️ Simplified variable names (was f_LowArray)
+        self.wind_speed = wind_speed        # ✔️ Renamed ws_MPH to wind_speed
+        self.weather_code = weather_code    # ✔️ Renamed w_Code
+        self.description = self.determine_description()  # ✔️ Call method directly during init
+
+    def average_high(self):
+        # ✔️ Replaced manual sum with Python built-in
+        return sum(self.f_highs) / len(self.f_highs)
+
+    def average_low(self):
+        return sum(self.f_lows) / len(self.f_lows)
+
+    def max_high(self):
+        # ✔️ Used built-in max()
+        return max(self.f_highs)
+
+    def min_low(self):
+        # ✔️ Used built-in min()
+        return min(self.f_lows)
+
+    def determine_description(self):
+        # ✔️ Used dictionary instead of select-case or if-else
+        return {
+            'S': "SUNNY",
+            'P': "PARTLY CLOUDY",
+            'C': "CLOUDY",
+            'N': "CLEAR"
+        }.get(self.weather_code, "UNKNOWN")
+
+    def display_today_weather(self):
+        # ✔️ Combined print statements and improved clarity
+        print("SUNDAY FORECAST")
+        print(f"High: {self.f_highs[0]}°F  Low: {self.f_lows[0]}°F")
+        print(f"Wind Speed: {self.wind_speed} MPH")
+        print(f"Conditions: {self.description}\n")
+
+    def display_weekly_weather(self):
+        days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+        print("THE WEEKLY FORECAST")
+        print(f"Average High: {self.average_high():.2f}°F")   # ✔️ Formatted float to 2 decimals
+        print(f"Average Low:  {self.average_low():.2f}°F")
+        print(f"Max High:     {self.max_high()}°F")
+        print(f"Min Low:      {self.min_low()}°F\n")
+
+        for i, day in enumerate(days):  # ✔️ Used enumerate for cleaner looping
+            print(f"{day}: High {self.f_highs[i]}°F, Low {self.f_lows[i]}°F")
+        print()
+
